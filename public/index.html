@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אתר עדכונים משפחתי</title>
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --card-white: #ffffff;
+      --accent: #c2593f;
+      --accent-hover: #a84932;
+      --text-main: #2d2622;
+      --text-muted: #766c65;
+      --border-soft: #ebe3d8;
+      --gray-box: #f1efec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      direction: rtl;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      background: var(--card-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand-group { display: flex; align-items: center; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .logo-circle {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-btn {
+      background: transparent; border: none; padding: 8px 14px;
+      border-radius: 999px; cursor: pointer; font-size: 14px; color: var(--text-muted); font-weight: 500;
+    }
+    .nav-btn.active { background: #f5ebe6; color: var(--accent); font-weight: 600; }
+    .btn-primary {
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 9px 16px; cursor: pointer; font-size: 14px; font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: #fff; color: var(--text-main); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 13px;
+    }
+    .btn-outline.active { background: #f5ebe6; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px; }
+    .card {
+      background: var(--card-white); border: 1px solid var(--border-soft);
+      border-radius: 14px; padding: 18px; margin-bottom: 20px;
+    }
+    .manage-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .input {
+      border: 1px solid var(--border-soft); border-radius: 10px;
+      padding: 9px 12px; font-size: 14px; background: #fff; color: var(--text-main);
+    }
+    .grow { flex: 1; min-width: 200px; }
+    .two-columns { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .two-columns { grid-template-columns: 1fr; } }
+    .sidebar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .folder-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 6px; cursor: pointer; font-weight: 600; font-size: 14px; border-radius: 8px;
+    }
+    .folder-header:hover { background: #f9f5ef; }
+    .channel-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; margin-right: 10px;
+    }
+    .channel-item:hover { background: #f9f5ef; }
+    .channel-item.active { background: #f5ebe6; color: var(--accent); font-weight: 600; }
+    .del-btn {
+      background: transparent; border: none; cursor: pointer;
+      color: var(--text-muted); font-size: 14px; padding: 2px 6px; border-radius: 6px;
+    }
+    .del-btn:hover { background: #f1e9df; color: var(--accent); }
+    .feed-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .post-card {
+      background: var(--card-white); border: 1px solid var(--border-soft);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .post-date { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+    .post-text { font-size: 15px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+    .post-images { display: grid; gap: 10px; margin-top: 12px; }
+    .post-images img { max-width: 100%; max-height: 460px; border-radius: 10px; object-fit: contain; background: #f7f4ef; }
+    .video-filtered-box {
+      margin-top: 12px; background: var(--gray-box); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 12px 14px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 14px; color: var(--text-muted);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand">
+        <div class="logo-circle" id="logoLetter">כ</div>
+        <span id="siteTitle">אתר משפחת כהן</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn" data-tab="home">דף הבית</button>
+        <button class="nav-btn" data-tab="gallery">גלריה</button>
+        <button class="nav-btn active" data-tab="updates">עדכונים</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-home" class="card hidden">
+      <h2>ברוכים הבאים</h2>
+      <p>כאן תוכלו לצפות בעדכוני טלגרם מסוננים.</p>
+      <button class="btn-primary" onclick="switchTab('updates')">מעבר לעדכונים</button>
+    </section>
+
+    <section id="tab-gallery" class="card hidden">
+      <h2>גלריה</h2>
+      <p>אזור התמונות המשפחתי.</p>
+    </section>
+
+    <section id="tab-updates">
+      <h1 style="margin:0 0 6px;font-size:26px">עדכונים</h1>
+      <p style="margin:0 0 20px;color:var(--text-muted);font-size:14px">
+        ניהול ערוצי טלגרם וצפייה בעדכונים מסוננים (ללא וידאו).
+      </p>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:16px">ניהול ערוצים</h3>
+        <form id="addChannelForm" class="manage-form">
+          <input id="newUrl" class="input grow" placeholder="קישור ציבורי לטלגרם (https://t.me/channel)" />
+          <input id="newName" class="input" placeholder="שם הערוץ" />
+          <select id="newFolderSelect" class="input"></select>
+          <button class="btn-primary" type="submit">+ הוסף ערוץ</button>
+        </form>
+      </div>
+
+      <div class="two-columns">
+        <aside class="card">
+          <div class="sidebar-header">
+            <strong>ערוצים</strong>
+            <button id="addFolderBtn" class="btn-outline" type="button">+ הוסף תיקייה</button>
+          </div>
+          <input id="channelSearch" class="input" style="width:100%;margin-bottom:12px" placeholder="חפש ערוץ..." />
+          <div id="foldersList"></div>
+        </aside>
+
+        <section>
+          <div class="card">
+            <div class="feed-toolbar">
+              <h2 id="feedTitle" style="margin:0;font-size:20px">בחר או הוסף ערוץ</h2>
+              <div id="feedButtons" class="hidden" style="display:flex;gap:8px">
+                <button id="onlyVideoBtn" class="btn-outline" type="button">רק וידאו</button>
+                <button id="refreshBtn" class="btn-outline" type="button">רענן</button>
+              </div>
+            </div>
+            <form id="postSearchForm" class="hidden" style="display:flex;gap:8px">
+              <input id="postSearchInput" class="input grow" placeholder="חפש בערוץ..." />
+              <button class="btn-primary" type="submit">חפש</button>
+            </form>
+          </div>
+          <div id="postsContainer"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SITE_NAME = 'אתר משפחת כהן';
+    document.getElementById('siteTitle').textContent = SITE_NAME;
+    document.getElementById('logoLetter').textContent = SITE_NAME.trim().charAt(0) || 'א';
+
+    let folders = JSON.parse(localStorage.getItem('tg_folders') || 'null') || [{ id: 'general', name: 'כללי' }];
+    let channels = JSON.parse(localStorage.getItem('tg_channels') || '[]');
+    let collapsed = {};
+    let selectedChannelId = channels[0]?.id || null;
+    let currentPosts = [];
+    let onlyVideo = false;
+    let postQuery = '';
+
+    function saveState() {
+      localStorage.setItem('tg_folders', JSON.stringify(folders));
+      localStorage.setItem('tg_channels', JSON.stringify(channels));
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      ['home', 'gallery', 'updates'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function renderFolderSelect() {
+      const sel = document.getElementById('newFolderSelect');
+      sel.innerHTML = '';
+      folders.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = f.id;
+        opt.textContent = f.name;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderSidebar() {
+      renderFolderSelect();
+      const q = document.getElementById('channelSearch').value.trim().toLowerCase();
+      const list = document.getElementById('foldersList');
+      list.innerHTML = '';
+
+      folders.forEach(folder => {
+        const items = channels.filter(c => c.folderId === folder.id && c.name.toLowerCase().includes(q));
+        const header = document.createElement('div');
+        header.className = 'folder-header';
+
+        const left = document.createElement('span');
+        left.textContent = (collapsed[folder.id] ? '◀ ' : '▼ ') + folder.name;
+
+        const right = document.createElement('span');
+        right.style.fontSize = '12px';
+        right.style.color = 'var(--text-muted)';
+        right.textContent = items.length;
+
+        header.appendChild(left);
+        header.appendChild(right);
+        header.onclick = () => {
+          collapsed[folder.id] = !collapsed[folder.id];
+          renderSidebar();
+        };
+        list.appendChild(header);
+
+        if (!collapsed[folder.id]) {
+          items.forEach(ch => {
+            const row = document.createElement('div');
+            row.className = 'channel-item' + (ch.id === selectedChannelId ? ' active' : '');
+            row.onclick = () => selectChannel(ch.id);
+
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = ch.name;
+
+            const del = document.createElement('button');
+            del.className = 'del-btn';
+            del.textContent = '✕';
+            del.title = 'מחק ערוץ';
+            del.onclick = (e) => {
+              e.stopPropagation();
+              if (!confirm('למחוק את הערוץ?')) return;
+              channels = channels.filter(x => x.id !== ch.id);
+              saveState();
+              if (selectedChannelId === ch.id) {
+                selectedChannelId = channels[0]?.id || null;
+                loadChannel();
+              }
+              renderSidebar();
+            };
+
+            row.appendChild(nameSpan);
+            row.appendChild(del);
+            list.appendChild(row);
+          });
+        }
+      });
+    }
+
+    function selectChannel(id) {
+      selectedChannelId = id;
+      postQuery = '';
+      document.getElementById('postSearchInput').value = '';
+      renderSidebar();
+      loadChannel();
+    }
+
+    async function loadChannel() {
+      const ch = channels.find(c => c.id === selectedChannelId);
+      const title = document.getElementById('feedTitle');
+      const btns = document.getElementById('feedButtons');
+      const form = document.getElementById('postSearchForm');
+      const container = document.getElementById('postsContainer');
+
+      if (!ch) {
+        title.textContent = 'בחר או הוסף ערוץ';
+        btns.classList.add('hidden');
+        form.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+
+      title.textContent = ch.name;
+      btns.classList.remove('hidden');
+      form.classList.remove('hidden');
+      container.innerHTML = '<div class="card">טוען עדכונים...</div>';
+
+      try {
+        const res = await fetch('/api/telegram?channel=' + encodeURIComponent(ch.username));
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'שגיאה בטעינה');
+        currentPosts = data.posts || [];
+        renderPosts();
+      } catch (err) {
+        container.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'card';
+        box.textContent = err.message;
+        container.appendChild(box);
+      }
+    }
+
+    function renderPosts() {
+      const container = document.getElementById('postsContainer');
+      container.innerHTML = '';
+
+      const filtered = currentPosts.filter(p => {
+        if (onlyVideo && !p.hasVideo) return false;
+        if (postQuery && !p.plainText.toLowerCase().includes(postQuery.toLowerCase())) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="card">לא נמצאו פוסטים להצגה.</div>';
+        return;
+      }
+
+      filtered.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'post-card';
+
+        const dateDiv = document.createElement('div');
+        dateDiv.className = 'post-date';
+        dateDiv.textContent = p.date;
+        card.appendChild(dateDiv);
+
+        if (p.textParts && p.textParts.length) {
+          const textDiv = document.createElement('div');
+          textDiv.className = 'post-text';
+          p.textParts.forEach(part => {
+            if (part.type === 'break') {
+              textDiv.appendChild(document.createElement('br'));
+            } else if (part.type === 'link') {
+              const a = document.createElement('a');
+              a.href = part.href;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = part.text;
+              textDiv.appendChild(a);
+            } else {
+              textDiv.appendChild(document.createTextNode(part.text));
+            }
+          });
+          card.appendChild(textDiv);
+        }
+
+        if (p.images && p.images.length) {
+          const imgGrid = document.createElement('div');
+          imgGrid.className = 'post-images';
+          p.images.forEach(url => {
+            const img = document.createElement('img');
+            img.loading = 'lazy';
+            img.src = '/api/image-proxy?url=' + encodeURIComponent(url);
+            img.alt = 'תמונה מהערוץ';
+            imgGrid.appendChild(img);
+          });
+          card.appendChild(imgGrid);
+        }
+
+        if (p.hasVideo) {
+          const vBox = document.createElement('div');
+          vBox.className = 'video-filtered-box';
+          const lbl = document.createElement('span');
+          lbl.textContent = 'מסונן סרטון וידאו';
+          vBox.appendChild(lbl);
+
+          if (p.videoTooLarge) {
+            const msg = document.createElement('span');
+            msg.style.color = '#9e4733';
+            msg.textContent = 'הסרטון גדול מדי להראות מתצוגה ציבורית';
+            vBox.appendChild(msg);
+          }
+          card.appendChild(vBox);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('addChannelForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('newUrl').value.trim();
+      const username = raw
+        .replace(/^https?:\/\/(t\.me|telegram\.me)\/(s\/)?/i, '')
+        .replace(/^@/, '')
+        .split(/[/?#]/)[0]
+        .trim();
+
+      if (!username) {
+        alert('יש להזין קישור ציבורי תקין לטלגרם');
+        return;
+      }
+
+      const name = document.getElementById('newName').value.trim() || username;
+      const folderId = document.getElementById('newFolderSelect').value || folders[0].id;
+      const newCh = { id: Date.now().toString(), name, username, folderId };
+      channels.push(newCh);
+      saveState();
+      selectedChannelId = newCh.id;
+      document.getElementById('newUrl').value = '';
+      document.getElementById('newName').value = '';
+      renderSidebar();
+      loadChannel();
+    });
+
+    document.getElementById('addFolderBtn').addEventListener('click', () => {
+      const name = prompt('הכנס שם לתיקייה החדשה:');
+      if (!name || !name.trim()) return;
+      folders.push({ id: Date.now().toString(), name: name.trim() });
+      saveState();
+      renderSidebar();
+    });
+
+    document.getElementById('channelSearch').addEventListener('input', renderSidebar);
+    document.getElementById('refreshBtn').addEventListener('click', loadChannel);
+    document.getElementById('onlyVideoBtn').addEventListener('click', (e) => {
+      onlyVideo = !onlyVideo;
+      e.target.classList.toggle('active', onlyVideo);
+      renderPosts();
+    });
+    document.getElementById('postSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      postQuery = document.getElementById('postSearchInput').value.trim();
+      renderPosts();
+    });
+
+    renderSidebar();
+    if (selectedChannelId) loadChannel();
+  </script>
+</body>
+</html>
